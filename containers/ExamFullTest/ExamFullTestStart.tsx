@@ -4,7 +4,7 @@ import { Message, formatName } from '@utils';
 import { Modal } from 'antd';
 import Countdown from 'antd/lib/statistic/Countdown';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MiniTestStartWrap } from './ExamMiniTestStart.style';
+import { FullTestStartWrap } from './ExamFullTestStart.style';
 import QuestionCard from './QuestionCard';
 import { ExamSection, PARTS, partGroups, partOf, sectionBounds, sectionOf } from './examSections';
 
@@ -159,7 +159,7 @@ const ExamStart = ({
 
   return (
     <PracticeWrap>
-      <MiniTestStartWrap>
+      <FullTestStartWrap>
         <div className="exam-bar">
           <div className="container exam-bar-inner">
             <button type="button" className="icon-btn" aria-label="Thoát bài thi" onClick={leaveExam} disabled={readOnly}>
@@ -316,7 +316,7 @@ const ExamStart = ({
             <p className="aside-note">Tải lại trang hoặc hết giờ, bài sẽ được nộp ngay với các câu đã chọn.</p>
           </aside>
         </div>
-      </MiniTestStartWrap>
+      </FullTestStartWrap>
     </PracticeWrap>
   );
 };

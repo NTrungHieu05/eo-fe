@@ -1,6 +1,6 @@
 import { styled } from '@styles/theme';
 
-export const MiniTestViewWrap = styled.div`
+export const FullTestViewWrap = styled.div`
   /* && để thắng .container (display: block) trong global.tsx */
   && {
     display: flex;

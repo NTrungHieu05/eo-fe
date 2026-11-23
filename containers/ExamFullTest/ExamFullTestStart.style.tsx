@@ -1,7 +1,7 @@
 import { styled } from '@styles/theme';
 
 // Phần riêng của màn thi thử, đặt trong PracticeWrap (dùng chung thanh trên, thẻ câu hỏi, bảng câu).
-export const MiniTestStartWrap = styled.div`
+export const FullTestStartWrap = styled.div`
   .part-heading {
     display: flex;
     flex-wrap: wrap;

@@ -1,7 +1,7 @@
 import { ClockCircleOutlined, FileTextOutlined } from '@ant-design/icons';
 import { formatName } from '@utils';
 import { Spin } from 'antd';
-import { MiniTestViewWrap } from './ExamMiniTestView.style';
+import { FullTestViewWrap } from './ExamFullTestView.style';
 import { PARTS, partGroups } from './examSections';
 
 const practiceResult = (exam) => {
@@ -56,7 +56,7 @@ const ExamView = ({
   );
 
   return (
-    <MiniTestViewWrap className="container">
+    <FullTestViewWrap className="container">
       <div className="view-heading">
         <h1>Thi thử TOEIC</h1>
         <p>Chọn một đề, xem cấu trúc rồi bấm Bắt đầu. Đề full gồm 200 câu Listening và Reading, tính điểm quy đổi theo thang TOEIC.</p>
@@ -151,7 +151,7 @@ const ExamView = ({
           )}
         </section>
       </div>
-    </MiniTestViewWrap>
+    </FullTestViewWrap>
   );
 };
 

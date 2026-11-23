@@ -1,6 +1,6 @@
 import { getMyAttempt } from '@api';
 import { ROUTES } from '@constants';
-import { mapQuestions } from '@containers/ExamMiniTest';
+import { mapQuestions } from '@containers/ExamFullTest';
 import PracticeResult from '@containers/Exam/ExamResult';
 import { useLoading } from '@hooks';
 import { applySavedAnswers, formatName, Message } from '@utils';

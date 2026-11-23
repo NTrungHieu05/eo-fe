@@ -1,10 +1,10 @@
-import ExamMiniTest from '@containers/ExamMiniTest';
+import ExamFullTest from '@containers/ExamFullTest';
 import MainLayout from '@ui/MainLayout';
 
 const PracticeTestPage = () => {
   return (
     <MainLayout className={'exam-page'}>
-      <ExamMiniTest />
+      <ExamFullTest />
     </MainLayout>
   );
 };

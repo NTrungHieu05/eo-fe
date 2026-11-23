@@ -1,5 +1,5 @@
 import { ClockCircleOutlined, LeftOutlined } from '@ant-design/icons';
-import { MiniTestViewWrap } from '@containers/ExamMiniTest/ExamMiniTestView.style';
+import { FullTestViewWrap } from '@containers/ExamFullTest/ExamFullTestView.style';
 import { Spin } from 'antd';
 import { useRouter } from 'next/router';
 import { useExamMeta } from './useExamMeta';
@@ -25,7 +25,7 @@ const ExamView = ({
   const groupCount = questions.filter((question) => question?.isQuestionGroup).length;
 
   return (
-    <MiniTestViewWrap className="container">
+    <FullTestViewWrap className="container">
       <div className="view-heading">
         <h1>{meta.examName || 'Đề luyện'}</h1>
         <p>{[meta.skillName, meta.partName].filter(Boolean).join(' · ') || 'Luyện theo Part'}</p>
@@ -80,7 +80,7 @@ const ExamView = ({
           )}
         </section>
       </div>
-    </MiniTestViewWrap>
+    </FullTestViewWrap>
   );
 };
 

@@ -4,9 +4,9 @@ import { Message, answersMatch, formatName, applyAnswerKey, applySavedAnswers, b
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useToeicContext } from '@contexts/toeicContext';
 import ExamResult from '@containers/Exam/ExamResult';
-import ExamStart from './ExamMiniTestStart';
-import ExamView from './ExamMiniTestView';
-import { ExamMainWrap } from './MiniTest.style';
+import ExamStart from './ExamFullTestStart';
+import ExamView from './ExamFullTestView';
+import { ExamMainWrap } from './FullTest.style';
 
 type ExamStatusType = 'initial' | 'starting' | 'reviewing';
 
@@ -77,7 +77,7 @@ const isListeningQuestion = (question) => {
   return (question.questionNo || 0) <= 100;
 };
 
-const ExamMiniTest = () => {
+const ExamFullTest = () => {
   const [{ isLoading }, { start, stop }] = useLoading();
 
   const [examStatus, setExamStatus] = useState<ExamStatusType>('initial');
@@ -402,4 +402,4 @@ const ExamMiniTest = () => {
   );
 };
 
-export default ExamMiniTest;
+export default ExamFullTest;
