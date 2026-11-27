@@ -193,7 +193,7 @@ const CMSExam: React.FC = () => {
           key="question-count"
           dataIndex=""
           className="column-name"
-          render={(record) => <div>{record?.questionIds?.length}</div>}
+          render={(record) => <div>{record?.questionCount ?? record?.questionIds?.length ?? 0}</div>}
         />
         <Column
           title="Thời gian"
