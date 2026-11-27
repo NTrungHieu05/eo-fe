@@ -302,5 +302,8 @@ export const matchesSearch = (keyword: string, ...fields: any[]) => {
       .filter((field) => field !== null && field !== undefined)
       .join(' ')
   );
-  return normalizedKeyword.split(' ').every((word) => haystack.includes(word));
+  return normalizedKeyword.split(' ').every((word) =>
+    // Từ toàn chữ số phải khớp trọn một số: "phần 1" không được khớp số 1 nằm trong "28/11/2026" hay "Phần 12".
+    /^\d+$/.test(word) ? new RegExp(`(^|\\D)${word}(\\D|$)`).test(haystack) : haystack.includes(word)
+  );
 };
