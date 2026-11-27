@@ -228,12 +228,15 @@ const Exam = ({ examCode }) => {
   }, [examStatus]);
 
   // Lưu tạm bài đang làm sau mỗi lần chọn đáp án.
+  // Bỏ qua khi đang nộp: sau khi nộp xong, setListQuestion(applyAnswerKey) chạy lúc examStatus vẫn là
+  // 'starting' (React 17 không gộp setState sau await) — nếu không chặn, bản lưu vừa xoá bị ghi lại
+  // và lần mở đề sau sẽ tự nộp thêm một lần nữa (trùng bài làm trong lịch sử).
   useEffect(() => {
-    if (examStatus !== 'starting' || !examCode || !listQuestion.length) {
+    if (examStatus !== 'starting' || !examCode || !listQuestion.length || isSubmitting) {
       return;
     }
     writeProgress(examCode, listQuestion);
-  }, [examStatus, examCode, listQuestion]);
+  }, [examStatus, examCode, listQuestion, isSubmitting]);
 
   useEffect(() => {
     let active = true;
